@@ -1,0 +1,13 @@
+{
+  "groups": [{"id": 1, "name": "ДЕМО-25"}],
+  "subjects": [{"id": 1, "name": "Базы данных"}, {"id": 2, "name": "Веб-разработка"}],
+  "lessons": [
+    {"id": 1, "group_id": 1, "subject_id": 1, "lesson_date": "2026-12-06", "lesson_type": "practice"},
+    {"id": 2, "group_id": 1, "subject_id": 2, "lesson_date": "2026-12-08", "lesson_type": "lecture"}
+  ],
+  "roster": [
+    {"student_id": 2, "full_name": "Иван Соколов"},
+    {"student_id": 3, "full_name": "Мария Громова"}
+  ],
+  "marks": {"1:2": "absent", "2:2": "present"}
+}

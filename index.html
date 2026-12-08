@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт посещаемости</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo-api.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <p>Учёт посещаемости</p>
+    <nav aria-label="Основная навигация">
+      <a href="./index.html" aria-current="page">Журнал</a>
+      <a href="./about.html">О проекте</a>
+      <button id="logout" type="button" hidden>Выйти</button>
+    </nav>
+  </header>
+  <main>
+    <p class="demo-note">Демонстрация на вымышленных данных. Изменения хранятся в этой вкладке.</p>
+    <p id="app-status" class="status" role="status" hidden></p>
+    <section id="login-view" class="panel login-panel" aria-labelledby="login-title">
+      <h1 id="login-title">Вход в журнал</h1>
+      <form id="login-form" method="post">
+        <label for="email">Электронная почта</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-submit" type="submit" disabled>Войти</button>
+      </form>
+      <div class="actions demo-actions" aria-label="Демонстрационные учётные записи">
+        <button id="demo-teacher" class="secondary" type="button">Войти как преподаватель</button>
+        <button id="demo-student" class="secondary" type="button">Войти как студент</button>
+      </div>
+    </section>
+    <section id="teacher-view" aria-labelledby="teacher-title" hidden>
+      <div class="section-heading">
+        <div><h1 id="teacher-title">Журнал занятий</h1><p id="teacher-name"></p></div>
+        <button id="new-lesson" type="button">Создать занятие</button>
+      </div>
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="lessons-title">
+          <h2 id="lessons-title">Список занятий</h2>
+          <p id="lessons-empty" hidden>Занятий пока нет.</p>
+          <ul id="lesson-list" class="record-list"></ul>
+        </section>
+        <section id="lesson-editor" class="panel" aria-labelledby="editor-title" hidden>
+          <h2 id="editor-title">Новое занятие</h2>
+          <form id="lesson-form">
+            <label for="group">Группа</label>
+            <select id="group" name="group_id" required></select>
+            <label for="subject">Предмет</label>
+            <select id="subject" name="subject_id" required></select>
+            <label for="lesson-date">Дата занятия</label>
+            <input id="lesson-date" name="lesson_date" type="date" required>
+            <label for="lesson-type">Тип занятия</label>
+            <select id="lesson-type" name="lesson_type" required>
+              <option value="practice">Практика</option>
+              <option value="lecture">Лекция</option>
+            </select>
+            <div class="actions">
+              <button id="save-lesson" type="submit">Сохранить</button>
+              <button id="cancel-lesson" class="secondary" type="button">Отмена</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <section id="attendance-view" class="panel" aria-labelledby="attendance-title" hidden>
+        <h2 id="attendance-title">Посещаемость занятия</h2>
+        <p id="attendance-lesson"></p>
+        <ul id="attendance-list" class="record-list"></ul>
+      </section>
+    </section>
+    <section id="student-view" class="panel" aria-labelledby="student-title" hidden>
+      <h1 id="student-title">Мои пропуски</h1>
+      <p id="student-name"></p>
+      <p id="absences-empty" hidden>Пропусков пока нет.</p>
+      <ul id="absence-list" class="record-list"></ul>
+    </section>
+  </main>
+  <footer><p>Учебная практика · Вариант № 25</p></footer>
+</body>
+</html>
